@@ -6,10 +6,10 @@ Ett litet hjälpmedel för att spela yatzy utan tärningar.
 
 För att spela klicka på någon av länkarna nedan:
 
-🎲 [Yatzy](https://htmlpreview.github.io/?https://github.com/hakimsjo/yatzy/blob/master/yatzy.html)
+🎲 [Yatzy](https://systembydesign.se/yatzy/yatzy.html)
 
 ![yatzy](/assets/yatzy.png)
 
-🎲 [Yatzy tärningar](https://htmlpreview.github.io/?https://github.com/hakimsjo/yatzy/blob/master/yatzy-light.html)
+🎲 [Yatzy tärningar](https://systembydesign.se/yatzy/yatzy-light.html)
 
 ![yatsy-light](/assets/yatzy-light.png)

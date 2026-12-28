@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🎲 Yatzy 🎲</title>
+    <meta name="description" content="Yatzy med poängtabell – spela på mobilen utan riktiga tärningar.">
+    <meta name="theme-color" content="#f1f5f9">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23bg)'/%3E%3Ccircle cx='30' cy='30' r='9' fill='%23ffffff'/%3E%3Ccircle cx='70' cy='30' r='9' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='50' r='9' fill='%23fbbf24'/%3E%3Ccircle cx='30' cy='70' r='9' fill='%23ffffff'/%3E%3Ccircle cx='70' cy='70' r='9' fill='%23ffffff'/%3E%3C/svg%3E">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -676,6 +678,146 @@
                 font-size: 0.82rem;
             }
         }
+
+        /* ===== Polish: calm, touch-friendly design ===== */
+        :root {
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --accent: #2563eb;
+            --accent-dark: #1d4ed8;
+            --ok: #16a34a;
+            --warn: #d97706;
+        }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            background: var(--bg);
+            padding: max(20px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+            min-height: 100vh;
+            min-height: 100dvh;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .game-container {
+            background: var(--surface);
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 12px 32px -12px rgba(15, 23, 42, 0.14);
+            backdrop-filter: none;
+        }
+        h1 {
+            font-size: 1.9rem;
+            margin-bottom: 20px;
+            text-shadow: none;
+        }
+        button:focus-visible, .die:focus-visible {
+            outline: 3px solid rgba(37, 99, 235, 0.45);
+            outline-offset: 2px;
+        }
+
+        /* Scorecard */
+        .scorecard-section { box-shadow: none; border-radius: 14px; }
+        .scorecard-table th { background: #1e293b; letter-spacing: 0.6px; }
+        .scorecard-table td { padding: 5px 12px; font-variant-numeric: tabular-nums; }
+        .scorecard-table tr:nth-child(even) { background-color: transparent; }
+        .scorecard-table tbody tr:hover:not(.total-row):not(.grand-total-row) { background-color: #f8fafc; }
+        .score-cell { white-space: nowrap; }
+        .score-cell .potential-score { margin-right: 6px; color: var(--accent); }
+        .score-cell .actual-score { display: inline-block; min-width: 1.2em; text-align: right; }
+        .scorecard-table th:nth-child(2), .scorecard-table td:nth-child(2) { text-align: right; }
+        .awaiting-roll .potential-score { visibility: hidden; }
+        .total-row { background-color: #f8fafc !important; }
+        .total-row td { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: #334155; }
+        .grand-total-row { background: #1e293b !important; }
+        .select-score-btn {
+            flex: none;
+            min-height: 30px;
+            border-radius: 8px;
+            box-shadow: none;
+            background-color: var(--accent);
+            font-size: 0.8rem;
+        }
+        .select-score-btn[data-state="open"] { background-color: var(--accent); }
+        .select-score-btn[data-state="bonus"] { background-color: var(--warn); }
+        .select-score-btn[data-state="done"] { background-color: #dcfce7; color: #166534; }
+        .select-score-btn[data-state="max"] { background-color: #e2e8f0; color: #64748b; }
+        .select-score-btn:disabled[data-state="open"] { background-color: #e2e8f0; color: #94a3b8; }
+
+        /* Dice */
+        .dice-container {
+            background: #f8fafc;
+            box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
+        }
+        .die { touch-action: manipulation; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12); }
+        .die.held {
+            background: linear-gradient(145deg, #22c55e, #16a34a);
+            box-shadow: 0 6px 14px rgba(34, 197, 94, 0.4);
+        }
+        .die.disabled { opacity: 0.55; }
+
+        /* Buttons */
+        button { touch-action: manipulation; min-height: 46px; box-shadow: none; }
+        button#rollButton { background: var(--accent); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); }
+        button#rollButton:hover:not(:disabled) { background: var(--accent-dark); box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35); }
+        button#rollButton:disabled { background: #e2e8f0; color: #94a3b8; box-shadow: none; }
+        button#resetButton, button#helpButton, button#soundToggleButton {
+            background: #fff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            box-shadow: none;
+        }
+        button#resetButton:hover:not(:disabled), button#helpButton:hover, button#soundToggleButton:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+            box-shadow: none;
+        }
+        button#resetButton { color: #b91c1c; }
+        .modal-content { border-radius: 18px; }
+        .modal-content h2 { font-size: 1.4rem; }
+
+        @media (max-width: 859px) {
+            body { padding-top: max(10px, env(safe-area-inset-top)); }
+            .game-container { padding: 16px 12px; }
+            h1 { font-size: 1.55rem; margin-bottom: 12px; }
+            .game-board { gap: 18px; }
+            .dice-container { width: 208px; height: 208px; }
+            .die { width: 62px; height: 62px; }
+            .select-score-btn { min-height: 34px; min-width: 62px; }
+            .scorecard-table td { padding: 4px 10px; }
+        }
+        @media (max-width: 380px) {
+            .dice-container { width: 190px; height: 190px; }
+            .die { width: 56px; height: 56px; }
+            .scorecard-table td { font-size: 0.82rem; padding: 4px 8px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+        @media (prefers-color-scheme: dark) {
+            :root { --bg: #0b1220; --surface: #111a2e; --line: #243049; }
+            body { color: #e2e8f0; }
+            h1, .modal-content h2 { color: #f1f5f9; }
+            .game-container { box-shadow: 0 0 0 1px #1e293b; }
+            .scorecard-section { background: #0f172a; border-color: #243049; }
+            .scorecard-table td { border-bottom-color: #1e293b; }
+            .scorecard-table tbody tr:hover:not(.total-row):not(.grand-total-row) { background-color: #162036; }
+            .category-name { color: #cbd5e1; }
+            .actual-score { color: #f1f5f9; }
+            .potential-score, .score-cell .potential-score { color: #60a5fa; }
+            .total-row, .total-row td { background-color: #162036 !important; color: #e2e8f0; border-color: #243049; }
+            .grand-total-row { background: #1e293b !important; }
+            .dice-container { background: #0f172a; border-color: #243049; }
+            .roll-info p, .total-info p { background: #0f172a; border-color: #243049; color: #cbd5e1; }
+            .roll-info span, .total-info span { color: #60a5fa; }
+            button#resetButton, button#helpButton, button#soundToggleButton { background: #0f172a; color: #e2e8f0; border-color: #334155; }
+            button#resetButton { color: #fca5a5; }
+            button#resetButton:hover:not(:disabled), button#helpButton:hover, button#soundToggleButton:hover { background: #162036; }
+            .select-score-btn[data-state="done"] { background-color: #14532d; color: #bbf7d0; }
+            .select-score-btn[data-state="max"], .select-score-btn:disabled[data-state="open"] { background-color: #1e293b; color: #64748b; }
+            button#rollButton:disabled { background: #1e293b; color: #64748b; }
+            .modal-content { background: #111a2e; border-color: #243049; }
+            .modal-content p { color: #94a3b8; }
+            .modal-overlay#resetWarningModal .modal-buttons button.cancel-btn { background: #1e293b; color: #e2e8f0; }
+        }
     </style>
 </head>
 <body>
@@ -1232,19 +1374,19 @@
                         actualScoreSpan.textContent = scorecard.yatzy.value;
                         selectButton.disabled = true;
                         selectButton.textContent = 'Max Yatzy';
-                        selectButton.style.backgroundColor = '#cccccc';
+                        selectButton.dataset.state = 'max';
                     } else if (scorecard.yatzy.isFilled) { // If first Yatzy is already claimed
                         potentialScoreSpan.textContent = currentYatzyPotential > 0 ? `(${currentYatzyPotential})` : '';
                         actualScoreSpan.textContent = scorecard.yatzy.value;
                         selectButton.disabled = (rollsMade === 0 || currentYatzyPotential === 0); // Only enable if Yatzy is rolled
                         selectButton.textContent = 'Välj Bonus';
-                        selectButton.style.backgroundColor = '#f39c12'; // Orange for bonus selection
+                        selectButton.dataset.state = 'bonus';
                     } else { // First Yatzy not claimed yet
                         potentialScoreSpan.textContent = currentYatzyPotential > 0 ? `(${currentYatzyPotential})` : '';
                         actualScoreSpan.textContent = scorecard.yatzy.value;
                         selectButton.disabled = (rollsMade === 0 || currentYatzyPotential === 0);
                         selectButton.textContent = 'Välj';
-                        selectButton.style.backgroundColor = '#3498db';
+                        selectButton.dataset.state = 'open';
                     }
                 } else { // For all other categories
                     if (scorecard[category].isFilled) {
@@ -1252,13 +1394,13 @@
                         actualScoreSpan.textContent = scorecard[category].value;
                         selectButton.disabled = true;
                         selectButton.textContent = 'Vald';
-                        selectButton.style.backgroundColor = '#27ae60'; // Green for selected
+                        selectButton.dataset.state = 'done';
                     } else {
                         potentialScoreSpan.textContent = `(${calculateCategoryScore(category, dice)})`;
                         actualScoreSpan.textContent = '';
                         selectButton.disabled = (rollsMade === 0 || isScorecardFull());
                         selectButton.textContent = 'Välj';
-                        selectButton.style.backgroundColor = '#3498db';
+                        selectButton.dataset.state = 'open';
                     }
                 }
 
@@ -1298,6 +1440,8 @@
             // Update Grand Total - includes upper total, lower total (excluding Yatzy), and all Yatzy points
             grandTotalScore = upperTotalScore + lowerTotalScore + scorecard.yatzy.value;
             grandTotalElement.textContent = grandTotalScore;
+            // Hide the "(n)" suggestions until the dice have been rolled
+            scorecardBody.classList.toggle('awaiting-roll', rollsMade === 0);
         }
 
         /**
